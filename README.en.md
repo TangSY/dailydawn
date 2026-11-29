@@ -16,12 +16,12 @@
 
 ## Latest 3 issues
 
+- [2026-11-29 · Unkernel WASM Linux runtime / WASM Linux search surge / WebAssembly edge traction](https://dailydawn.dev/en/2026-11-29)
+  > Unkernel WebAssembly Linux kernel debuts as lightweight edge runtime alternative
 - [2026-11-28 · AI agent skill bundles / Self-hosted AI surge / MCP server for agents](https://dailydawn.dev/en/2026-11-28)
   > Hub crosses 400 Product Hunt votes as dev session management gains traction
 - [2026-11-27 · Firecrawl scraping traction / Cryptography tool search surge / AI agent tool momentum](https://dailydawn.dev/en/2026-11-27)
   > Firecrawl tops GitHub trending as indie builders ditch dedicated scraping SaaS
-- [2026-11-26 · Post-quantum crypto tooling / Local inference speedups / Cross-platform crypto rumor spread](https://dailydawn.dev/en/2026-11-26)
-  > Cryptography breakthrough rumors spread cross-platform at 12-hour viral speed today
 
 [Full archive →](https://dailydawn.dev/en/archive)
 
