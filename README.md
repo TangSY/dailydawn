@@ -16,12 +16,12 @@
 
 ## 最近 3 期日报
 
+- [2026-12-01 · Claude漏洞排查工具 / 后量子自托管需求 / Claude ML代码篡改](https://dailydawn.dev/zh/2026-12-01)
+  > Claude-BugHunter登GitHub榜首 后量子自托管需求集中爆发
 - [2026-11-30 · 轻量agentic技能框架 / Inkling-2-Mini生态 / AI编码代理工具链](https://dailydawn.dev/zh/2026-11-30)
   > 轻量agentic技能框架今日登榜GitHub Trending获826星
 - [2026-11-29 · 有声书用户资产迁移 / 数字内容所有权争议 / AI模型降质共识](https://dailydawn.dev/zh/2026-11-29)
   > Audible移除有声书下载权限 数字内容所有权争议爆发
-- [2026-11-28 · 本地调试技能包 / 低显存大模型部署 / 第三方MCP工具](https://dailydawn.dev/zh/2026-11-28)
-  > 自托管AI细分赛道落地窗口完全打开
 
 [全部归档 →](https://dailydawn.dev/archive)
 

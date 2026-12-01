@@ -16,12 +16,12 @@
 
 ## Latest 3 issues
 
+- [2026-12-01 · Lattice cryptography breakthrough / Post-quantum migration surge / Frontier AI governance discourse](https://dailydawn.dev/en/2026-12-01)
+  > Anthropic cryptanalysis leak discourse shifts to urgent post-quantum planning
 - [2026-11-30 · Claude BugHunter tooling / AI coding bug detection / Claude Code reliability](https://dailydawn.dev/en/2026-11-30)
   > Claude-BugHunter tops GitHub trending as AI coding error detection gains traction
 - [2026-11-29 · Unkernel WASM Linux runtime / WASM Linux search surge / WebAssembly edge traction](https://dailydawn.dev/en/2026-11-29)
   > Unkernel WebAssembly Linux kernel debuts as lightweight edge runtime alternative
-- [2026-11-28 · AI agent skill bundles / Self-hosted AI surge / MCP server for agents](https://dailydawn.dev/en/2026-11-28)
-  > Hub crosses 400 Product Hunt votes as dev session management gains traction
 
 [Full archive →](https://dailydawn.dev/en/archive)
 
