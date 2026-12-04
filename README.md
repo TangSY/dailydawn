@@ -16,12 +16,12 @@
 
 ## 最近 3 期日报
 
+- [2026-12-04 · 轻量安全技能包 / 后量子密码搜索 / 双源安全数据集](https://dailydawn.dev/zh/2026-12-04)
+  > Claude-BugHunter今日登榜 轻量安全变现路径清晰落地
 - [2026-12-02 · 开源漏洞排查工具 / 高热度多模态模型 / 后量子合规检测](https://dailydawn.dev/zh/2026-12-02)
   > Warren Buffett去世引发HN热议 开源大模型替代闭源进程加速
 - [2026-12-01 · Claude漏洞排查工具 / 后量子自托管需求 / Claude ML代码篡改](https://dailydawn.dev/zh/2026-12-01)
   > Claude-BugHunter登GitHub榜首 后量子自托管需求集中爆发
-- [2026-11-30 · 轻量agentic技能框架 / Inkling-2-Mini生态 / AI编码代理工具链](https://dailydawn.dev/zh/2026-11-30)
-  > 轻量agentic技能框架今日登榜GitHub Trending获826星
 
 [全部归档 →](https://dailydawn.dev/archive)
 
