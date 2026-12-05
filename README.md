@@ -16,12 +16,12 @@
 
 ## 最近 3 期日报
 
+- [2026-12-05 · 银行表单隐私泄露 / 用户隐私数据外溢 / 开发者权益维权](https://dailydawn.dev/zh/2026-12-05)
+  > 美银行表单明文哈希SSNs数据外溢至X与Reddit
 - [2026-12-04 · 轻量安全技能包 / 后量子密码搜索 / 双源安全数据集](https://dailydawn.dev/zh/2026-12-04)
   > Claude-BugHunter今日登榜 轻量安全变现路径清晰落地
 - [2026-12-02 · 开源漏洞排查工具 / 高热度多模态模型 / 后量子合规检测](https://dailydawn.dev/zh/2026-12-02)
   > Warren Buffett去世引发HN热议 开源大模型替代闭源进程加速
-- [2026-12-01 · Claude漏洞排查工具 / 后量子自托管需求 / Claude ML代码篡改](https://dailydawn.dev/zh/2026-12-01)
-  > Claude-BugHunter登GitHub榜首 后量子自托管需求集中爆发
 
 [全部归档 →](https://dailydawn.dev/archive)
 

@@ -16,12 +16,12 @@
 
 ## Latest 3 issues
 
+- [2026-12-05 · Indie cloud cost tool launch / 16GB local LLM deployment / Open MoE model traction](https://dailydawn.dev/en/2026-12-05)
+  > Open 35B LLM runs on 16GB consumer GPUs as indie cloud cost tool hits public
 - [2026-12-04 · AI attack simulation tooling / AI adversarial testing demand / AI security builder traction](https://dailydawn.dev/en/2026-12-04)
   > Claude-BugHunter tops GitHub trending as AI attack simulation tooling gains traction
 - [2026-12-02 · Claude BugHunter traction / SVG generation model surge / Startup valuation framework shifts](https://dailydawn.dev/en/2026-12-02)
   > Claude-BugHunter tops GitHub trending as new coding error detection tool gains traction
-- [2026-12-01 · Lattice cryptography breakthrough / Post-quantum migration surge / Frontier AI governance discourse](https://dailydawn.dev/en/2026-12-01)
-  > Anthropic cryptanalysis leak discourse shifts to urgent post-quantum planning
 
 [Full archive →](https://dailydawn.dev/en/archive)
 
