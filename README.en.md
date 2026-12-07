@@ -16,12 +16,12 @@
 
 ## Latest 3 issues
 
+- [2026-12-07 · Generative UI architecture tooling / Generative UI pattern surge / New UI dev tool traction](https://dailydawn.dev/en/2026-12-07)
+  > icm-architect and Strata top GitHub trending as generative UI tooling surges
 - [2026-12-06 · California human support mandate / Wasted user attention cost / Consumer support regulation](https://dailydawn.dev/en/2026-12-06)
   > California human support mandate pairs with $100k wasted attention calculation
 - [2026-12-05 · Indie cloud cost tool launch / 16GB local LLM deployment / Open MoE model traction](https://dailydawn.dev/en/2026-12-05)
   > Open 35B LLM runs on 16GB consumer GPUs as indie cloud cost tool hits public
-- [2026-12-04 · AI attack simulation tooling / AI adversarial testing demand / AI security builder traction](https://dailydawn.dev/en/2026-12-04)
-  > Claude-BugHunter tops GitHub trending as AI attack simulation tooling gains traction
 
 [Full archive →](https://dailydawn.dev/en/archive)
 

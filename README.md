@@ -16,12 +16,12 @@
 
 ## 最近 3 期日报
 
+- [2026-12-07 · 跨硬件推理引擎 / 文件夹式Agent架构 / 本地大模型落地](https://dailydawn.dev/zh/2026-12-07)
+  > Strata与icm-architect今日登GitHub Trending 双工具覆盖本地推理与Agent架构
 - [2026-12-06 · 注意力变现价值量化 / Qwen4生态版本爆发 / 边缘隐私工具落地](https://dailydawn.dev/zh/2026-12-06)
   > Qwen4量化衍生版本集中上线 边缘端部署门槛大幅降低
 - [2026-12-05 · 银行表单隐私泄露 / 用户隐私数据外溢 / 开发者权益维权](https://dailydawn.dev/zh/2026-12-05)
   > 美银行表单明文哈希SSNs数据外溢至X与Reddit
-- [2026-12-04 · 轻量安全技能包 / 后量子密码搜索 / 双源安全数据集](https://dailydawn.dev/zh/2026-12-04)
-  > Claude-BugHunter今日登榜 轻量安全变现路径清晰落地
 
 [全部归档 →](https://dailydawn.dev/archive)
 
