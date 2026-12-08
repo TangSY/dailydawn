@@ -16,12 +16,12 @@
 
 ## 最近 3 期日报
 
+- [2026-12-08 · 软件免费现状讨论 / 非英伟达算力需求 / LLM UI反模式](https://dailydawn.dev/zh/2026-12-08)
+  > HN热议软件免费现状 开源模型数学辅助能力获高票认可
 - [2026-12-07 · 跨硬件推理引擎 / 文件夹式Agent架构 / 本地大模型落地](https://dailydawn.dev/zh/2026-12-07)
   > Strata与icm-architect今日登GitHub Trending 双工具覆盖本地推理与Agent架构
 - [2026-12-06 · 注意力变现价值量化 / Qwen4生态版本爆发 / 边缘隐私工具落地](https://dailydawn.dev/zh/2026-12-06)
   > Qwen4量化衍生版本集中上线 边缘端部署门槛大幅降低
-- [2026-12-05 · 银行表单隐私泄露 / 用户隐私数据外溢 / 开发者权益维权](https://dailydawn.dev/zh/2026-12-05)
-  > 美银行表单明文哈希SSNs数据外溢至X与Reddit
 
 [全部归档 →](https://dailydawn.dev/archive)
 
