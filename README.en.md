@@ -16,12 +16,12 @@
 
 ## Latest 3 issues
 
+- [2026-12-12 · GPT-6.3 Astra low-cost LLM / Evangelion UI retro pattern / Astra indie agent cost edge](https://dailydawn.dev/en/2026-12-12)
+  > GPT-6.3 Astra cuts LLM costs 75% for solo indie builder production app deployment
 - [2026-12-11 · Anti-open AI policy moves / Open source AI hacker culture / EU open AI demand surge](https://dailydawn.dev/en/2026-12-11)
   > New today anti-open AI policy posts hit HackerNews top spots amid EU user distrust
 - [2026-12-10 · GitHub Sponsors fee failure / Agent memory tool surge / EU open source privacy shift](https://dailydawn.dev/en/2026-12-10)
   > GitHub Sponsors charges full $1k fee on $1k donation leaving maintainer zero
-- [2026-12-09 · Agent architecture tooling / Cross-device inference / Complementary builder tools](https://dailydawn.dev/en/2026-12-09)
-  > Rust cross-device inference engine tops GitHub trending alongside agent architecture tool
 
 [Full archive →](https://dailydawn.dev/en/archive)
 

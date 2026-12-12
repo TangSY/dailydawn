@@ -16,12 +16,12 @@
 
 ## 最近 3 期日报
 
+- [2026-12-12 · EVA风格UI组件 / 小众前端需求 / 本地工具UI适配](https://dailydawn.dev/zh/2026-12-12)
+  > Evangelion UI高票登HN 小众审美界面工具获开发者追捧
 - [2026-12-11 · 反开源AI政策动向 / 开源AI黑客热度 / 开源权重模型管控](https://dailydawn.dev/zh/2026-12-11)
   > 今日美政府联合前沿AI实验室拟封禁开源权重模型
 - [2026-12-10 · GitHub Sponsors吞款事件 / 自托管付费收款工具 / 创作者自建收款渠道](https://dailydawn.dev/zh/2026-12-10)
   > GitHub Sponsors全额划扣千美元捐款 开源创作者付费控制权旁落
-- [2026-12-09 · agent架构零成本复用 / vibecoding工具需求 / 双工具联动部署](https://dailydawn.dev/zh/2026-12-09)
-  > 两款今日登榜GitHub Trending工具联动 覆盖多模态视频生成全链路
 
 [全部归档 →](https://dailydawn.dev/archive)
 
