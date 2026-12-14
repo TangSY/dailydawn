@@ -16,12 +16,12 @@
 
 ## Latest 3 issues
 
+- [2026-12-14 · AI coding agent context tool / AI dev tooling surge / Young viewers reject AI content](https://dailydawn.dev/en/2026-12-14)
+  > Young viewers abandon AI-made content as hyperframes and context-mode trend on GitHub
 - [2026-12-13 · Unlimited-SVG SVG generation / Local SVG tool demand / Unfiltered SVG tooling](https://dailydawn.dev/en/2026-12-13)
   > baidu Unlimited-SVG hits 3210 raw HuggingFace score as SVG generation tooling surges
 - [2026-12-12 · GPT-6.3 Astra low-cost LLM / Evangelion UI retro pattern / Astra indie agent cost edge](https://dailydawn.dev/en/2026-12-12)
   > GPT-6.3 Astra cuts LLM costs 75% for solo indie builder production app deployment
-- [2026-12-11 · Anti-open AI policy moves / Open source AI hacker culture / EU open AI demand surge](https://dailydawn.dev/en/2026-12-11)
-  > New today anti-open AI policy posts hit HackerNews top spots amid EU user distrust
 
 [Full archive →](https://dailydawn.dev/en/archive)
 

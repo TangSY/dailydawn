@@ -16,12 +16,12 @@
 
 ## 最近 3 期日报
 
+- [2026-12-14 · 开源视频工具联动 / 编码代理工具优化 / AI内容受众流失](https://dailydawn.dev/zh/2026-12-14)
+  > 今日两款GitHub Trending工具联动 年轻用户弃AI内容趋势显现
 - [2026-12-13 · 小众交互复用 / 隐私工具需求 / 轻量化设计共识](https://dailydawn.dev/zh/2026-12-13)
   > 今日登榜Hentai-Park 三类小众交互思路可平移通用工具
 - [2026-12-12 · EVA风格UI组件 / 小众前端需求 / 本地工具UI适配](https://dailydawn.dev/zh/2026-12-12)
   > Evangelion UI高票登HN 小众审美界面工具获开发者追捧
-- [2026-12-11 · 反开源AI政策动向 / 开源AI黑客热度 / 开源权重模型管控](https://dailydawn.dev/zh/2026-12-11)
-  > 今日美政府联合前沿AI实验室拟封禁开源权重模型
 
 [全部归档 →](https://dailydawn.dev/archive)
 
