@@ -16,12 +16,12 @@
 
 ## 最近 3 期日报
 
+- [2026-12-16 · 轻量安全校验开源工具 / Qwen4生态配套开发 / 开源AI政策共识推进](https://dailydawn.dev/zh/2026-12-16)
+  > 今日GitHub Trending安全工具Decepticon获2615星 开发者关注度暴涨
 - [2026-12-15 · iOS零日漏洞公开 / 实拍素材二次创作 / Astra视频工具联动](https://dailydawn.dev/zh/2026-12-15)
   > 今日iOS零日漏洞公开 Astra视频3D生成能力登HN热榜
 - [2026-12-14 · 开源视频工具联动 / 编码代理工具优化 / AI内容受众流失](https://dailydawn.dev/zh/2026-12-14)
   > 今日两款GitHub Trending工具联动 年轻用户弃AI内容趋势显现
-- [2026-12-13 · 小众交互复用 / 隐私工具需求 / 轻量化设计共识](https://dailydawn.dev/zh/2026-12-13)
-  > 今日登榜Hentai-Park 三类小众交互思路可平移通用工具
 
 [全部归档 →](https://dailydawn.dev/archive)
 
