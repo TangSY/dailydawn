@@ -16,12 +16,12 @@
 
 ## Latest 3 issues
 
+- [2026-12-17 · Qwen4 uncensored LLM gains / Local LLM inference speedup / Dual GGUF validation momentum](https://dailydawn.dev/en/2026-12-17)
+  > Qwen4-35B-A3B uncensored local LLM posts massive performance gains
 - [2026-12-16 · Decepticon offensive security tool / Local LLM security intent surge / Builder security concern spike](https://dailydawn.dev/en/2026-12-16)
   > BitterSecurity/Decepticon hits 2615 raw GitHub score as offensive security tooling surges
 - [2026-12-15 · AI video frame tooling / Video builder intent surge / Cross-source AI video validation](https://dailydawn.dev/en/2026-12-15)
   > heygen-com/hyperframes hits 3188 GitHub raw score as AI video frame tooling surges
-- [2026-12-14 · AI coding agent context tool / AI dev tooling surge / Young viewers reject AI content](https://dailydawn.dev/en/2026-12-14)
-  > Young viewers abandon AI-made content as hyperframes and context-mode trend on GitHub
 
 [Full archive →](https://dailydawn.dev/en/archive)
 
