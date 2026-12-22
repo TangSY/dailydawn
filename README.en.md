@@ -16,12 +16,12 @@
 
 ## Latest 3 issues
 
+- [2026-12-22 · Gemini metadata privacy leak / Gemini chat leak intent surge / Closed LLM data exposure validation](https://dailydawn.dev/en/2026-12-22)
+  > Gemini live chat title leak exposes major cloud AI platform privacy gaps
 - [2026-12-21 · Anti-Anthropic community pushback / No-Claude license surge / Open source Anthropic alternatives](https://dailydawn.dev/en/2026-12-21)
   > Community anti-Anthropic blocking movement surges with license and blocklist tools
 - [2026-12-20 · chonk.cpp 95B LLM speedup / local LLM inference surge / Mistral NemoChonk releases](https://dailydawn.dev/en/2026-12-20)
   > chonk.cpp hits 107.9 tok/s 95B Mistral on single RTX 3090 consumer GPU
-- [2026-12-19 · mattpocock/skills desktop tuning / desktop performance intent surge / Rune dev tool cross-validation](https://dailydawn.dev/en/2026-12-19)
-  > mattpocock/skills tops today's GitHub Trending with 17 native desktop performance scripts
 
 [Full archive →](https://dailydawn.dev/en/archive)
 

@@ -16,12 +16,12 @@
 
 ## 最近 3 期日报
 
+- [2026-12-22 · LTX-2.5轻量化适配 / 本地视频生成需求 / 双源技术项目同步热榜](https://dailydawn.dev/zh/2026-12-22)
+  > LTX-2.5轻量化方案落地消费级显卡 独立开发者获低门槛视频生成路径
 - [2026-12-21 · 高吞吐模型替代闭源 / 反闭源自托管工具 / 反Anthropic开源协议](https://dailydawn.dev/zh/2026-12-21)
   > 最近Anti-Anthropic社区运动持续发酵 自托管工具需求暴涨
 - [2026-12-20 · 消费级显卡大模型推理优化 / 老卡本地部署需求上涨 / Mistral大模型生态更新](https://dailydawn.dev/zh/2026-12-20)
   > chonk.cpp单RTX3090跑95B模型破百tok/s 本地推理成本砍半
-- [2026-12-19 · Agent技能模板复用 / 端侧小模型部署 / 本地离线密码工具](https://dailydawn.dev/zh/2026-12-19)
-  > 今日GitHub Trending两款Agent技能模板仓库登榜
 
 [全部归档 →](https://dailydawn.dev/archive)
 
