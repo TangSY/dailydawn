@@ -16,12 +16,12 @@
 
 ## Latest 3 issues
 
+- [2026-12-23 · NVIDIA NOCA open release / Google GNM open repo / Dual unannounced AI tooling](https://dailydawn.dev/en/2026-12-23)
+  > NVIDIA NOCA and Google GNM top GitHub Trending with 2518 and 2312 raw scores
 - [2026-12-22 · Gemini metadata privacy leak / Gemini chat leak intent surge / Closed LLM data exposure validation](https://dailydawn.dev/en/2026-12-22)
   > Gemini live chat title leak exposes major cloud AI platform privacy gaps
 - [2026-12-21 · Anti-Anthropic community pushback / No-Claude license surge / Open source Anthropic alternatives](https://dailydawn.dev/en/2026-12-21)
   > Community anti-Anthropic blocking movement surges with license and blocklist tools
-- [2026-12-20 · chonk.cpp 95B LLM speedup / local LLM inference surge / Mistral NemoChonk releases](https://dailydawn.dev/en/2026-12-20)
-  > chonk.cpp hits 107.9 tok/s 95B Mistral on single RTX 3090 consumer GPU
 
 [Full archive →](https://dailydawn.dev/en/archive)
 
