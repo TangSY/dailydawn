@@ -16,12 +16,12 @@
 
 ## Latest 3 issues
 
+- [2026-12-24 · SpaceX Starship catch success / Space tooling developer surge / Public space mission validation](https://dailydawn.dev/en/2026-12-24)
+  > SpaceX Starship successful catch and Clint Eastwood passing top HackerNews engagement
 - [2026-12-23 · NVIDIA NOCA open release / Google GNM open repo / Dual unannounced AI tooling](https://dailydawn.dev/en/2026-12-23)
   > NVIDIA NOCA and Google GNM top GitHub Trending with 2518 and 2312 raw scores
 - [2026-12-22 · Gemini metadata privacy leak / Gemini chat leak intent surge / Closed LLM data exposure validation](https://dailydawn.dev/en/2026-12-22)
   > Gemini live chat title leak exposes major cloud AI platform privacy gaps
-- [2026-12-21 · Anti-Anthropic community pushback / No-Claude license surge / Open source Anthropic alternatives](https://dailydawn.dev/en/2026-12-21)
-  > Community anti-Anthropic blocking movement surges with license and blocklist tools
 
 [Full archive →](https://dailydawn.dev/en/archive)
 
