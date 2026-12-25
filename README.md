@@ -16,12 +16,12 @@
 
 ## 最近 3 期日报
 
+- [2026-12-25 · 多Bot调度轻量开发 / 多Agent搜索需求暴涨 / 跨源多工具热榜联动](https://dailydawn.dev/zh/2026-12-25)
+  > stablyai/orca今日登GitHub Trending 轻量多Bot开发路径落地
 - [2026-12-24 · Mistral科研算力开放 / Apple Silicon Linux网关 / 反Claude数据留存](https://dailydawn.dev/zh/2026-12-24)
   > Mistral Discovery面向科研人员开放前沿AI算力
 - [2026-12-23 · NOCA本地代理工具 / 本地自动化需求 / 双源工具生态联动](https://dailydawn.dev/zh/2026-12-23)
   > 今日两款GitHub新登榜代理工具 打开本地自动化新路径
-- [2026-12-22 · LTX-2.5轻量化适配 / 本地视频生成需求 / 双源技术项目同步热榜](https://dailydawn.dev/zh/2026-12-22)
-  > LTX-2.5轻量化方案落地消费级显卡 独立开发者获低门槛视频生成路径
 
 [全部归档 →](https://dailydawn.dev/archive)
 
