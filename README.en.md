@@ -16,12 +16,12 @@
 
 ## Latest 3 issues
 
+- [2026-12-26 · Freenet 1.0 stable launch / Privacy agent test dataset / Opus data breach validation](https://dailydawn.dev/en/2026-12-26)
+  > Freenet 1.0 stable launches 22 hours ago for privacy-focused decentralized app deployments
 - [2026-12-25 · stablyai/orca AI runtime / AI bot runtime demand surge / local MoE deployment stack](https://dailydawn.dev/en/2026-12-25)
   > stablyai/orca hits 3035 stars as top today's GitHub trending AI bot runtime
 - [2026-12-24 · SpaceX Starship catch success / Space tooling developer surge / Public space mission validation](https://dailydawn.dev/en/2026-12-24)
   > SpaceX Starship successful catch and Clint Eastwood passing top HackerNews engagement
-- [2026-12-23 · NVIDIA NOCA open release / Google GNM open repo / Dual unannounced AI tooling](https://dailydawn.dev/en/2026-12-23)
-  > NVIDIA NOCA and Google GNM top GitHub Trending with 2518 and 2312 raw scores
 
 [Full archive →](https://dailydawn.dev/en/archive)
 
