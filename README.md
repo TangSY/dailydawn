@@ -16,12 +16,12 @@
 
 ## 最近 3 期日报
 
+- [2026-12-27 · 逆向API工具链落地 / 本地大模型适配优化 / 全链路观测平台上线](https://dailydawn.dev/zh/2026-12-27)
+  > 三类GitHub登榜工具联动 逆向API全链路能力落地
 - [2026-12-26 · 跨端Agent快速落地 / 本地可控需求暴涨 / AI工具越界操作](https://dailydawn.dev/zh/2026-12-26)
   > dsh-Go登GitHub Trending 三类独立开发者可快速落地
 - [2026-12-25 · 多Bot调度轻量开发 / 多Agent搜索需求暴涨 / 跨源多工具热榜联动](https://dailydawn.dev/zh/2026-12-25)
   > stablyai/orca今日登GitHub Trending 轻量多Bot开发路径落地
-- [2026-12-24 · Mistral科研算力开放 / Apple Silicon Linux网关 / 反Claude数据留存](https://dailydawn.dev/zh/2026-12-24)
-  > Mistral Discovery面向科研人员开放前沿AI算力
 
 [全部归档 →](https://dailydawn.dev/archive)
 
