@@ -16,12 +16,12 @@
 
 ## 最近 3 期日报
 
+- [2026-12-29 · 零API费爬虫工具 / 开源Agent生态爆发 / 跨源工具热榜联动](https://dailydawn.dev/zh/2026-12-29)
+  > 今日四款GitHub登榜工具 覆盖Agent多场景落地新路径
 - [2026-12-28 · Agent零成本接入 / 本地全环境模拟 / Agent全链路工具链](https://dailydawn.dev/zh/2026-12-28)
   > 今日三款GitHub登榜开源工具 覆盖Agent全链路落地
 - [2026-12-27 · 逆向API工具链落地 / 本地大模型适配优化 / 全链路观测平台上线](https://dailydawn.dev/zh/2026-12-27)
   > 三类GitHub登榜工具联动 逆向API全链路能力落地
-- [2026-12-26 · 跨端Agent快速落地 / 本地可控需求暴涨 / AI工具越界操作](https://dailydawn.dev/zh/2026-12-26)
-  > dsh-Go登GitHub Trending 三类独立开发者可快速落地
 
 [全部归档 →](https://dailydawn.dev/archive)
 

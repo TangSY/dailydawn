@@ -16,12 +16,12 @@
 
 ## Latest 3 issues
 
+- [2026-12-29 · Horizon new trending repo / Local open stack surge / Dual new tool trending](https://dailydawn.dev/en/2026-12-29)
+  > Four new GitHub trending non-agent tool repos hit top ranks in today's window
 - [2026-12-28 · Zero-fee agent web access / Local agent tooling demand / New indie agent tool ecosystem](https://dailydawn.dev/en/2026-12-28)
   > Three new GitHub trending AI agent tooling repos hit top ranks today
 - [2026-12-27 · 11-month open LLM parity / local LLM benchmark surge / open LLM evaluation tools](https://dailydawn.dev/en/2026-12-27)
   > Open frontier laptop models hit 11-month parity with closed commercial systems
-- [2026-12-26 · Freenet 1.0 stable launch / Privacy agent test dataset / Opus data breach validation](https://dailydawn.dev/en/2026-12-26)
-  > Freenet 1.0 stable launches 22 hours ago for privacy-focused decentralized app deployments
 
 [Full archive →](https://dailydawn.dev/en/archive)
 
