@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,12 +16,9 @@ from scripts.aggregator import aggregate
 from scripts.fetchers import ALL_FETCHERS
 from scripts.pipeline.orchestrator import run_pipeline
 from scripts.renderer import save_report
+from scripts.issue import LANGS, ROOT, SUMMARY, published, today, validate
 
 load_dotenv()
-
-# 产出 summary 给 CI workflow 读取 → curl 打 Web 层 webhook。
-# 放 /tmp 避免被 git 追踪，workflow 里用 `--data-binary @file` 直接发送。
-_SUMMARY_OUTPUT_PATH = Path("/tmp/dailydawn-summary.json")
 
 # 跨日主题去重锚：每天 pipeline 跑完 append 一条到 meta/recent-taglines.jsonl，
 # 次日 pipeline 读最后 N 条传给 editor，prompt 里硬约束禁止主题重合。
@@ -101,12 +99,12 @@ def _write_summary_payload(date: str, reports: dict) -> None:
         "topics_en": en.get("top3_themes") or [],
     }
     try:
-        _SUMMARY_OUTPUT_PATH.write_text(
+        SUMMARY.write_text(
             json.dumps(payload, ensure_ascii=False),
             encoding="utf-8",
         )
         print(
-            f"✓ summary payload written to {_SUMMARY_OUTPUT_PATH}: "
+            f"✓ summary payload written to {SUMMARY}: "
             f"zh={'✓' if payload['summary_zh'] else '—'}({len(payload['topics_zh'])} topics) "
             f"en={'✓' if payload['summary_en'] else '—'}({len(payload['topics_en'])} topics)"
         )
@@ -116,7 +114,10 @@ def _write_summary_payload(date: str, reports: dict) -> None:
 
 
 async def amain() -> None:
-    date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    date = today() if os.getenv("RUN_CREATED_AT") else datetime.now(timezone.utc).date().isoformat()
+    if published(ROOT, date):
+        print(f"DailyDawn {date} already published")
+        return
     print(f"=== DailyDawn · {date} ===")
 
     signals = await fetch_all()
@@ -137,11 +138,11 @@ async def amain() -> None:
         recent_taglines=recent_taglines,
     )
 
-    for lang, result in reports.items():
-        markdown = (result or {}).get("markdown") or ""
-        if not markdown:
-            print(f"✗ [{lang}] empty output, skipping save")
-            continue
+    validate(reports)
+    if os.getenv("RUN_CREATED_AT") and today() != date:
+        raise ValueError("issue_window_closed")
+    for lang in LANGS:
+        markdown = reports[lang]["markdown"]
         path = save_report(markdown, lang, date)
         print(f"✓ [{lang}] saved to {path.relative_to(Path(__file__).parent.parent)}")
 

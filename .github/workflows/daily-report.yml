@@ -1,9 +1,15 @@
 name: Daily Report
+run-name: DailyDawn ${{ inputs.issue_date || 'scheduled' }}
 
 on:
   schedule:
-    - cron: '0 0 * * *'        # 每日 UTC 00:00（北京时间 08:00）
+    - cron: '37 0 * * *'       # 北京时间 08:37，独立于 Worker 的后备触发
   workflow_dispatch:
+    inputs:
+      issue_date:
+        description: UTC 日报日期 YYYY-MM-DD，留空按首次创建日期
+        type: string
+        required: false
 
 concurrency:
   group: daily-report
@@ -11,27 +17,47 @@ concurrency:
 
 jobs:
   generate:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     timeout-minutes: 30
     steps:
+      # 排队后重新读取 main，不能使用排队前的旧快照判重。
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check issue
+        id: issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_DATE: ${{ inputs.issue_date }}
+        run: |
+          created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          echo "RUN_CREATED_AT=$created" >> "$GITHUB_ENV"
+          RUN_CREATED_AT="$created" python3 scripts/issue.py gate
 
       - uses: actions/setup-python@v5
+        if: steps.issue.outputs.generate == 'true'
         with:
           python-version: '3.12'
           cache: 'pip'
 
       # 中文 OG image 字体（OFL 开源许可，~50MB apt 安装）
       - name: Install CJK fonts for OG image
+        if: steps.issue.outputs.generate == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra
 
       - run: pip install -r requirements.txt
+        if: steps.issue.outputs.generate == 'true'
 
       - name: Generate daily report
+        if: steps.issue.outputs.generate == 'true'
         env:
           # LLM（三者必需，无默认值；BASE_URL 放 secrets 避免暴露自建网关地址）
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
@@ -46,9 +72,10 @@ jobs:
 
       # 生成今日双语 OG image（Pillow），失败不阻塞主流程
       - name: Generate OG image
+        if: steps.issue.outputs.generate == 'true'
         continue-on-error: true
         run: |
-          python scripts/generate_og.py
+          python scripts/generate_og.py --date "$ISSUE_DATE"
           # 默认 OG 仅在不存在时生成（首次运行 / 强制刷新）
           if [ ! -f og/default.png ]; then
             python scripts/generate_og.py --default
@@ -56,56 +83,55 @@ jobs:
 
       # README 顶部注入「最近 3 期日报」链接（双向引流：GitHub → 站点）
       - name: Sync README latest issues
+        if: steps.issue.outputs.generate == 'true'
         continue-on-error: true
         run: python scripts/update_readme.py
 
       - name: Commit and push
+        id: publish
+        if: steps.issue.outputs.generate == 'true'
         run: |
+          python scripts/issue.py check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add zh/ en/ meta/ og/ README.md README.en.md
-          if git diff --staged --quiet; then
-            echo "No new content (likely no change)."
-            exit 0
-          fi
-          git commit -m "chore: daily report $(date -u +%Y-%m-%d)"
-          # push 兜底：远端被外部/并发推进时（non-fast-forward），rebase 到最新 main 后重试。
-          # 日报产物按日期命名，与外部改动（如脚本/配置）几乎不重叠，rebase 通常零冲突；
-          # 万一真冲突则 abort 并报错退出，绝不静默选边覆盖（人工介入）。
+          git commit -m "chore: daily report $ISSUE_DATE"
+          # 仅在上游确实前进且仍缺当期内容时重放，回执不明交给 Web 兜底。
+          files=("zh/${ISSUE_DATE:0:4}/$ISSUE_DATE.md" "en/${ISSUE_DATE:0:4}/$ISSUE_DATE.md")
           for attempt in 1 2 3 4 5; do
-            if git push; then
-              echo "Pushed on attempt $attempt."
-              exit 0
-            fi
-            echo "Push rejected (attempt $attempt); rebasing onto origin/main..."
-            git fetch origin main
-            if ! git rebase origin/main; then
-              git rebase --abort
-              echo "::error::Rebase hit a conflict; aborting. Manual intervention required."
+            python scripts/issue.py check
+            additions=$(git diff --name-only --diff-filter=A HEAD^ HEAD -- "${files[@]}")
+            if [[ $(printf '%s\n' "$additions" | grep -c .) != 2 ]]; then
+              echo "::error::Commit must add both reports"
               exit 1
             fi
+            if receipt=$(git push --porcelain origin HEAD:refs/heads/main); then
+              python scripts/issue.py receipt <<< "$receipt"
+              echo "published=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git fetch origin main
+            if git merge-base --is-ancestor HEAD origin/main; then
+              echo "::error::Push receipt lost, leaving notification to Worker"
+              exit 1
+            fi
+            if [[ $(git rev-parse HEAD^) == $(git rev-parse origin/main) ]]; then
+              echo "::error::Push failed without upstream progress"
+              exit 1
+            fi
+            git merge-base --is-ancestor HEAD^ origin/main
+            existing=$(git ls-tree -r --name-only origin/main -- "${files[@]}")
+            if [[ -n "$existing" ]]; then
+              echo "::error::Concurrent daily issue detected"
+              exit 1
+            fi
+            git rebase origin/main || { git rebase --abort; exit 1; }
           done
-          echo "::error::git push still failing after 5 attempts."
           exit 1
 
       - name: Notify web layer
-        if: success()
-        continue-on-error: true
-        run: |
-          if [ -n "${{ secrets.WEB_WEBHOOK_URL }}" ]; then
-            # main.py 会把 {date, summary_zh, summary_en, topics_zh, topics_en} 写到 /tmp/dailydawn-summary.json
-            # 读不到文件时（老版本 main.py / 写入失败）fallback 用仅 date 的 payload
-            if [ -f /tmp/dailydawn-summary.json ]; then
-              curl -X POST "${{ secrets.WEB_WEBHOOK_URL }}" \
-                -H "X-Webhook-Secret: ${{ secrets.WEB_WEBHOOK_SECRET }}" \
-                -H "Content-Type: application/json" \
-                --data-binary @/tmp/dailydawn-summary.json \
-                --max-time 30
-            else
-              curl -X POST "${{ secrets.WEB_WEBHOOK_URL }}" \
-                -H "X-Webhook-Secret: ${{ secrets.WEB_WEBHOOK_SECRET }}" \
-                -H "Content-Type: application/json" \
-                -d "{\"date\":\"$(date -u +%Y-%m-%d)\"}" \
-                --max-time 30
-            fi
-          fi
+        if: success() && steps.publish.outputs.published == 'true'
+        env:
+          WEBHOOK_URL: ${{ secrets.WEB_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEB_WEBHOOK_SECRET }}
+        run: python scripts/issue.py notify
