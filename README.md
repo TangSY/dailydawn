@@ -16,12 +16,12 @@
 
 ## 最近 3 期日报
 
+- [2026-12-31 · 开源红队工具登榜 / 红队工具需求暴涨 / 安全生态跨源联动](https://dailydawn.dev/zh/2026-12-31)
+  > BitterSecurity/Decepticon登GitHub Trending 红队工具热度攀升
 - [2026-12-30 · glibc老旧漏洞利用扩散 / 开源大模型下载暴涨 / 红队工具安全热度登顶](https://dailydawn.dev/zh/2026-12-30)
   > glibc 26年提权漏洞细节公开 开源红队工具同步内置利用模块
 - [2026-12-29 · 零API费爬虫工具 / 开源Agent生态爆发 / 跨源工具热榜联动](https://dailydawn.dev/zh/2026-12-29)
   > 今日四款GitHub登榜工具 覆盖Agent多场景落地新路径
-- [2026-12-28 · Agent零成本接入 / 本地全环境模拟 / Agent全链路工具链](https://dailydawn.dev/zh/2026-12-28)
-  > 今日三款GitHub登榜开源工具 覆盖Agent全链路落地
 
 [全部归档 →](https://dailydawn.dev/archive)
 
