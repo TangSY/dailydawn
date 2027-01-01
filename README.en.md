@@ -16,12 +16,12 @@
 
 ## Latest 3 issues
 
+- [2027-01-01 · NVIDIA GPU UEFI unlock / Low-level system tooling / Shell skill set pairing](https://dailydawn.dev/en/2027-01-01)
+  > nv-uefi-unlocker tops GitHub trending as verified NVIDIA GPU low-level unlock tool
 - [2026-12-31 · Red team hacking agent / Red team automation demand / Cross-source red team momentum](https://dailydawn.dev/en/2026-12-31)
   > BitterSecurity Decepticon tops GitHub trending as autonomous red team hacking agent
 - [2026-12-30 · Red team automation agent / DeClaude tool viral surge / Marlin-4B edge throughput lead](https://dailydawn.dev/en/2026-12-30)
   > Marlin-4B outperforms larger LLMs on low-resource edge throughput deployments
-- [2026-12-29 · Horizon new trending repo / Local open stack surge / Dual new tool trending](https://dailydawn.dev/en/2026-12-29)
-  > Four new GitHub trending non-agent tool repos hit top ranks in today's window
 
 [Full archive →](https://dailydawn.dev/en/archive)
 
