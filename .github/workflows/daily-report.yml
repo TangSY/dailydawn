@@ -1,5 +1,5 @@
 name: Daily Report
-run-name: DailyDawn ${{ inputs.issue_date || 'scheduled' }}
+run-name: DailyDawn ${{ inputs.issue_date || 'scheduled' }}${{ inputs.retry && ' retry' || '' }}
 
 on:
   schedule:
@@ -10,6 +10,10 @@ on:
         description: UTC 日报日期 YYYY-MM-DD，留空按首次创建日期
         type: string
         required: false
+      retry:
+        description: 10 点补生成标记，仍须通过同一期次与产物检查
+        type: boolean
+        default: false
 
 concurrency:
   group: daily-report
@@ -46,13 +50,6 @@ jobs:
           python-version: '3.12'
           cache: 'pip'
 
-      # 中文 OG image 字体（OFL 开源许可，~50MB apt 安装）
-      - name: Install CJK fonts for OG image
-        if: steps.issue.outputs.generate == 'true'
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra
-
       - run: pip install -r requirements.txt
         if: steps.issue.outputs.generate == 'true'
 
@@ -70,16 +67,47 @@ jobs:
           REDDIT_USER_AGENT: dailydawn/0.1
         run: python scripts/main.py
 
-      # 生成今日双语 OG image（Pillow），失败不阻塞主流程
-      - name: Generate OG image
+      # 正文成功后才处理可选字体。两条 apt 命令共用预算，外层再限时。
+      - name: Install CJK fonts for OG image
         if: steps.issue.outputs.generate == 'true'
+        timeout-minutes: 2
         continue-on-error: true
         run: |
-          python scripts/generate_og.py --date "$ISSUE_DATE"
+          sudo -n timeout -k 5s 75s bash -ec '
+            echo "Updating font package index"
+            apt-get -o Acquire::Retries=0 -o APT::Update::Error-Mode=any update -q
+            echo "Installing Noto CJK"
+            apt-get -o Acquire::Retries=0 install -y -q --no-install-recommends fonts-noto-cjk
+          ' || {
+            status=$?
+            echo "::warning::CJK setup failed (exit $status); using available fonts or fallback artwork"
+            exit "$status"
+          }
+
+      - name: Generate OG image
+        id: artwork
+        if: steps.issue.outputs.generate == 'true'
+        timeout-minutes: 1
+        continue-on-error: true
+        run: |
+          timeout -k 5s 20s python scripts/generate_og.py --date "$ISSUE_DATE"
           # 默认 OG 仅在不存在时生成（首次运行 / 强制刷新）
           if [ ! -f og/default.png ]; then
-            python scripts/generate_og.py --default
+            timeout -k 5s 20s python scripts/generate_og.py --default
           fi
+
+      - name: Use default artwork if rendering failed
+        id: fallback
+        if: steps.issue.outputs.generate == 'true' && steps.artwork.outcome == 'failure'
+        continue-on-error: true
+        run: |
+          echo "::warning::OG rendering failed; using the checked-in default"
+          test -s og/default.png
+          for lang in zh en; do
+            target="og/$lang/${ISSUE_DATE:0:4}/$ISSUE_DATE.png"
+            mkdir -p "$(dirname "$target")"
+            cp og/default.png "$target"
+          done
 
       # README 顶部注入「最近 3 期日报」链接（双向引流：GitHub → 站点）
       - name: Sync README latest issues
@@ -90,11 +118,17 @@ jobs:
       - name: Commit and push
         id: publish
         if: steps.issue.outputs.generate == 'true'
+        env:
+          ARTWORK_READY: ${{ steps.artwork.outcome == 'success' || steps.fallback.outcome == 'success' }}
         run: |
           python scripts/issue.py check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add zh/ en/ meta/ og/ README.md README.en.md
+          git add zh/ en/ meta/ README.md README.en.md
+          if [[ "$ARTWORK_READY" == true ]]; then
+            git add og/default.png "og/zh/${ISSUE_DATE:0:4}/$ISSUE_DATE.png" "og/en/${ISSUE_DATE:0:4}/$ISSUE_DATE.png" ||
+              echo "::warning::Could not stage optional artwork"
+          fi
           git commit -m "chore: daily report $ISSUE_DATE"
           # 仅在上游确实前进且仍缺当期内容时重放，回执不明交给 Web 兜底。
           files=("zh/${ISSUE_DATE:0:4}/$ISSUE_DATE.md" "en/${ISSUE_DATE:0:4}/$ISSUE_DATE.md")

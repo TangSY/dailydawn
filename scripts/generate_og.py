@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 try:
@@ -64,15 +65,16 @@ def _find_font(candidates: list[str]) -> str | None:
     return None
 
 
-def _load_font(path: str | None, size: int) -> ImageFont.ImageFont:
-    """带 ttc 子字库索引兜底。Noto CJK ttc 有多个 face，default 0 通常是 SC。"""
-    if not path:
-        return ImageFont.load_default()
+def _fonts(*sizes: tuple[bool, int]):
+    """缺任一字重或文件损坏时整张图改用 Pillow 内置字体和 ASCII 文案。"""
+    paths = {True: _find_font(FONT_CANDIDATES), False: _find_font(FONT_REGULAR_CANDIDATES)}
     try:
-        return ImageFont.truetype(path, size)
-    except Exception as err:
-        print(f"⚠ font load failed for {path}: {err}; falling back to default", file=sys.stderr)
-        return ImageFont.load_default()
+        if not all(paths.values()):
+            raise OSError("missing font")
+        return True, [ImageFont.truetype(paths[bold], size) for bold, size in sizes]
+    except (OSError, ValueError):
+        print("::warning::CJK fonts unavailable; rendering ASCII artwork", file=sys.stderr)
+        return False, [ImageFont.load_default(size=size) for _, size in sizes]
 
 
 def _gradient_bg() -> Image.Image:
@@ -151,14 +153,9 @@ def render_og(
     out_path: Path,
 ) -> None:
     """渲染指定日期的 OG 图。"""
-    font_bold_path = _find_font(FONT_CANDIDATES)
-    font_reg_path = _find_font(FONT_REGULAR_CANDIDATES)
-
-    font_brand = _load_font(font_bold_path, 84)
-    font_subtitle = _load_font(font_reg_path, 30)
-    font_date = _load_font(font_bold_path, 56)
-    font_topic = _load_font(font_bold_path, 42)
-    font_url = _load_font(font_reg_path, 22)
+    cjk, (font_brand, font_subtitle, font_date, font_topic, font_url) = _fonts(
+        (True, 84), (False, 30), (True, 56), (True, 42), (False, 22),
+    )
 
     img = _gradient_bg()
     draw = ImageDraw.Draw(img)
@@ -167,7 +164,7 @@ def render_og(
 
     # 品牌 + 副标题
     draw.text((320, 160), "DailyDawn", font=font_brand, fill=COLOR_BRAND)
-    sub = "每日黎明 · 独立开发者的 AI 日报" if lang == "zh" else "Daily AI brief for indie builders"
+    sub = "每日黎明 · 独立开发者的 AI 日报" if cjk and lang == "zh" else "Daily AI brief for indie builders"
     draw.text((320, 250), sub, font=font_subtitle, fill=COLOR_SUBTITLE)
 
     # 日期 + 主题
@@ -175,6 +172,8 @@ def render_og(
 
     # topics 拼接：取前 3 项，宽度 1000px 内自动折行
     topics_text = " / ".join(topics[:3]) if topics else (tagline or "")
+    if not cjk and not topics_text.isascii():
+        topics_text = "Chinese edition" if lang == "zh" else "English edition"
     if topics_text:
         lines = _wrap_lines(draw, topics_text, font_topic, max_width=1020)
         y = 460
@@ -191,22 +190,19 @@ def render_og(
 
 def render_default(out_path: Path) -> None:
     """站点级默认 OG（首页 / 归档 / 确认页用）。无日期 + 无 topics 的固定卡片。"""
-    font_bold_path = _find_font(FONT_CANDIDATES)
-    font_reg_path = _find_font(FONT_REGULAR_CANDIDATES)
-    font_brand = _load_font(font_bold_path, 96)
-    font_subtitle = _load_font(font_reg_path, 36)
-    font_tag = _load_font(font_bold_path, 44)
-    font_url = _load_font(font_reg_path, 24)
+    cjk, (font_brand, font_subtitle, font_tag, font_url) = _fonts(
+        (True, 96), (False, 36), (True, 44), (False, 24),
+    )
 
     img = _gradient_bg()
     draw = ImageDraw.Draw(img)
     _draw_sun(draw)
 
     draw.text((320, 150), "DailyDawn", font=font_brand, fill=COLOR_BRAND)
-    draw.text((320, 260), "每日黎明 · Daily AI brief for indie builders",
+    draw.text((320, 260), ("每日黎明 · " if cjk else "") + "Daily AI brief for indie builders",
               font=font_subtitle, fill=COLOR_SUBTITLE)
 
-    draw.text((180, 410), "每天 30 分钟，看清 AI 战场", font=font_tag, fill=COLOR_BRAND)
+    draw.text((180, 410), "每天 30 分钟，看清 AI 战场" if cjk else "30 minutes a day", font=font_tag, fill=COLOR_BRAND)
     draw.text((180, 470), "for builders who ship daily", font=font_tag, fill=COLOR_BODY)
 
     draw.text((180, 590), "https://dailydawn.dev", font=font_url, fill=COLOR_ACCENT)
@@ -243,7 +239,6 @@ def main() -> int:
         print(f"✓ default OG → {out.relative_to(REPO_ROOT)}")
         return 0
 
-    from datetime import datetime, timezone
     date = args.date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     year = date[:4]
 
