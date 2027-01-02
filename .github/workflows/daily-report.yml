@@ -1,11 +1,16 @@
 name: Daily Report
-run-name: DailyDawn ${{ inputs.issue_date || 'scheduled' }}${{ inputs.retry && ' retry' || '' }}
+run-name: DailyDawn ${{ inputs.issue_date || 'scheduled' }}${{ inputs.mode == 'refresh' && ' refresh' || inputs.mode == 'notify' && ' notify' || inputs.retry && ' retry' || '' }}
 
 on:
   schedule:
     - cron: '37 0 * * *'       # 北京时间 08:37，独立于 Worker 的后备触发
   workflow_dispatch:
     inputs:
+      mode:
+        description: generate 走正常生成流程，refresh 只刷新双语缓存，notify 只通知已发布日报。后两者必须显式指定当期日期
+        type: choice
+        options: [generate, refresh, notify]
+        default: generate
       issue_date:
         description: UTC 日报日期 YYYY-MM-DD，留空按首次创建日期
         type: string
@@ -20,8 +25,36 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  published-only:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && (inputs.mode == 'refresh' || inputs.mode == 'notify')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check published revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          echo "RUN_CREATED_AT=$created" >> "$GITHUB_ENV"
+      - name: Process published issue
+        env:
+          ISSUE_DATE: ${{ inputs.issue_date }}
+          ISSUE_MODE: ${{ inputs.mode }}
+          ISSUE_RETRY: ${{ inputs.retry }}
+          WEBHOOK_URL: ${{ secrets.WEB_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEB_WEBHOOK_SECRET }}
+        run: python3 scripts/issue.py published
+
   generate:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'generate' || inputs.mode == '')
     runs-on: ubuntu-latest
     permissions:
       contents: write
