@@ -16,12 +16,12 @@
 
 ## Latest 3 issues
 
+- [2027-01-02 · Uncensored Qwen4 GGUF lead / Qwen4 GGUF search surge / Qwen4 local workflow stack](https://dailydawn.dev/en/2027-01-02)
+  > Qwen4 GGUF ecosystem sees uncensored variant outperform official Unsloth release
 - [2027-01-01 · NVIDIA GPU UEFI unlock / Low-level system tooling / Shell skill set pairing](https://dailydawn.dev/en/2027-01-01)
   > nv-uefi-unlocker tops GitHub trending as verified NVIDIA GPU low-level unlock tool
 - [2026-12-31 · Red team hacking agent / Red team automation demand / Cross-source red team momentum](https://dailydawn.dev/en/2026-12-31)
   > BitterSecurity Decepticon tops GitHub trending as autonomous red team hacking agent
-- [2026-12-30 · Red team automation agent / DeClaude tool viral surge / Marlin-4B edge throughput lead](https://dailydawn.dev/en/2026-12-30)
-  > Marlin-4B outperforms larger LLMs on low-resource edge throughput deployments
 
 [Full archive →](https://dailydawn.dev/en/archive)
 

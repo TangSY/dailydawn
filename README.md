@@ -16,12 +16,12 @@
 
 ## 最近 3 期日报
 
+- [2027-01-02 · 显卡UEFI解锁工具 / GGUF模型发布冲高 / 算力释放需求联动](https://dailydawn.dev/zh/2027-01-02)
+  > nv-uefi-unlocker登榜 显卡底层权限解锁能力落地
 - [2027-01-01 · 显卡UEFI解锁工具 / 硬件权限需求暴涨 / 底层能力开放](https://dailydawn.dev/zh/2027-01-01)
   > nv-uefi-unlocker登GitHub Trending 消费级显卡解锁路径落地
 - [2026-12-31 · 开源红队工具登榜 / 红队工具需求暴涨 / 安全生态跨源联动](https://dailydawn.dev/zh/2026-12-31)
   > BitterSecurity/Decepticon登GitHub Trending 红队工具热度攀升
-- [2026-12-30 · glibc老旧漏洞利用扩散 / 开源大模型下载暴涨 / 红队工具安全热度登顶](https://dailydawn.dev/zh/2026-12-30)
-  > glibc 26年提权漏洞细节公开 开源红队工具同步内置利用模块
 
 [全部归档 →](https://dailydawn.dev/archive)
 
